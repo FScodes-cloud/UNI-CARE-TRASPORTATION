@@ -1,0 +1,6 @@
+{
+  "name": "UniRide",
+  "description": "AI-powered smart university transport app for live bus tracking, seat availability, delay alerts, and transport assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

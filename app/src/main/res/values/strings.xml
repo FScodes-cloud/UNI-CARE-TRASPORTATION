@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">UniRide</string>
+    <string name="university_name">University of Azad Jammu &amp; Kashmir</string>
+    <string name="university_subtitle">Muzaffarabad Smart Campus Transport</string>
+    <string name="department_subtitle">Department of Software Engineering • FYP</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="student_portal">Student Portal</string>
+    <string name="driver_portal">Driver Portal</string>
+    <string name="admin_portal">Admin Portal</string>
+    <string name="live_tracking">Live Bus Tracking</string>
+    <string name="ai_assistant">UniRide AI Assistant</string>
+    <string name="waiting_list">Waiting List</string>
+    <string name="helpline_notices">Helpline &amp; Notices</string>
+    <string name="demo_mode_label">DEMONSTRATION MODE</string>
+</resources>

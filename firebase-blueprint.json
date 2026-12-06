@@ -1,0 +1,253 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated UniRide user (student, driver, or admin) with roll number or employee ID and verified role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "fullName": { "type": "string", "description": "Full display name" },
+        "identifier": { "type": "string", "description": "University roll number or employee ID" },
+        "email": { "type": "string", "description": "Verified Google email address" },
+        "role": { "type": "string", "enum": ["student", "driver", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["active", "inactive"] },
+        "section": { "type": "string", "enum": ["Boys", "Girls", "All"] },
+        "selectedRouteId": { "type": "string", "description": "Student regular route ID" },
+        "selectedStopId": { "type": "string", "description": "Student regular pickup stop ID" },
+        "assignedBusId": { "type": "string", "description": "Driver assigned bus ID" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "fullName", "identifier", "email", "role", "accountStatus", "section", "createdAt", "updatedAt"]
+    },
+    "RoleGrant": {
+      "title": "RoleGrant",
+      "description": "Admin-issued pre-authorization granting driver or admin role to a verified Google email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["driver", "admin"] },
+        "fullName": { "type": "string" },
+        "identifier": { "type": "string" },
+        "assignedBusId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "fullName", "identifier", "createdBy", "createdAt"]
+    },
+    "Bus": {
+      "title": "Bus",
+      "description": "University transport bus with capacity, live seat count, section, assigned route, and latest GPS telemetry.",
+      "type": "object",
+      "properties": {
+        "busCode": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "availableSeats": { "type": "integer" },
+        "section": { "type": "string", "enum": ["Boys", "Girls"] },
+        "assignedRouteId": { "type": "string" },
+        "assignedDriverId": { "type": "string" },
+        "assignedDriverName": { "type": "string" },
+        "status": { "type": "string", "enum": ["on_time", "delayed", "full", "unavailable", "inactive"] },
+        "currentTripId": { "type": "string" },
+        "lastLat": { "type": "number" },
+        "lastLng": { "type": "number" },
+        "lastLocationAccuracy": { "type": "number" },
+        "lastLocationAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["busCode", "registrationNumber", "capacity", "availableSeats", "section", "status", "createdAt", "updatedAt"]
+    },
+    "Route": {
+      "title": "Route",
+      "description": "University shuttle route serving Boys or Girls section with ordered stops.",
+      "type": "object",
+      "properties": {
+        "routeName": { "type": "string" },
+        "routeCode": { "type": "string" },
+        "section": { "type": "string", "enum": ["Boys", "Girls"] },
+        "active": { "type": "boolean" },
+        "orderedStopIds": { "type": "array" },
+        "estimatedDurationMinutes": { "type": "integer" },
+        "distanceKm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["routeName", "routeCode", "section", "active", "orderedStopIds", "estimatedDurationMinutes", "distanceKm", "createdAt", "updatedAt"]
+    },
+    "Stop": {
+      "title": "Stop",
+      "description": "Physical pickup stop along a route with coordinates and real-time waiting count.",
+      "type": "object",
+      "properties": {
+        "stopName": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "routeId": { "type": "string" },
+        "stopSequence": { "type": "integer" },
+        "landmark": { "type": "string" },
+        "waitingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["stopName", "latitude", "longitude", "routeId", "stopSequence", "waitingCount", "createdAt", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "Scheduled or active daily bus trip connecting a bus, driver, and route.",
+      "type": "object",
+      "properties": {
+        "busId": { "type": "string" },
+        "busCode": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "routeId": { "type": "string" },
+        "routeName": { "type": "string" },
+        "section": { "type": "string", "enum": ["Boys", "Girls"] },
+        "scheduledDeparture": { "type": "string" },
+        "tripDate": { "type": "string" },
+        "actualDeparture": { "type": "string", "format": "date-time" },
+        "actualArrival": { "type": "string", "format": "date-time" },
+        "tripStatus": { "type": "string", "enum": ["scheduled", "active", "completed", "cancelled", "unavailable"] },
+        "predictedArrival": { "type": "string" },
+        "delayMinutes": { "type": "integer" },
+        "delayReason": { "type": "string" },
+        "totalSeats": { "type": "integer" },
+        "availableSeats": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["busId", "busCode", "registrationNumber", "driverId", "driverName", "routeId", "routeName", "section", "scheduledDeparture", "tripDate", "tripStatus", "delayMinutes", "totalSeats", "availableSeats", "createdAt", "updatedAt"]
+    },
+    "LocationUpdate": {
+      "title": "LocationUpdate",
+      "description": "GPS telemetry sample sent by an authorized driver during an active trip.",
+      "type": "object",
+      "properties": {
+        "tripId": { "type": "string" },
+        "busId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "speedKmh": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tripId", "busId", "driverId", "latitude", "longitude", "accuracy", "timestamp"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Transport alert, breakdown report, delay warning, or official university notice.",
+      "type": "object",
+      "properties": {
+        "targetGroup": { "type": "string", "enum": ["all", "students", "drivers", "route", "admin"] },
+        "recipientId": { "type": "string" },
+        "routeId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "busId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "notificationType": { "type": "string", "enum": ["delay", "cancellation", "schedule_change", "breakdown", "road_blockage", "route_problem", "notice", "route_alert", "other"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "acknowledged": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetGroup", "notificationType", "title", "message", "acknowledged", "createdBy", "createdAt"]
+    },
+    "WaitingListEntry": {
+      "title": "WaitingListEntry",
+      "description": "Student waiting list registration at a specific route and pickup stop.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentRollNumber": { "type": "string" },
+        "routeId": { "type": "string" },
+        "routeName": { "type": "string" },
+        "stopId": { "type": "string" },
+        "stopName": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "studentRollNumber", "routeId", "routeName", "stopId", "stopName", "active", "createdAt", "updatedAt"]
+    },
+    "ChatLog": {
+      "title": "ChatLog",
+      "description": "Student AI transport assistant conversation entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "routeContextId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "question", "answer", "createdAt"]
+    },
+    "Helpline": {
+      "title": "Helpline",
+      "description": "Admin-managed university transport office helpline contact.",
+      "type": "object",
+      "properties": {
+        "department": { "type": "string" },
+        "contactName": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["department", "contactName", "contactNumber", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles with verified roles and roll numbers"
+    },
+    "/role_grants/{grantEmail}": {
+      "schema": { "$ref": "#/entities/RoleGrant" },
+      "description": "Admin-issued pre-authorizations for driver and admin accounts"
+    },
+    "/buses/{busId}": {
+      "schema": { "$ref": "#/entities/Bus" },
+      "description": "University transport fleet buses"
+    },
+    "/routes/{routeId}": {
+      "schema": { "$ref": "#/entities/Route" },
+      "description": "University bus routes"
+    },
+    "/stops/{stopId}": {
+      "schema": { "$ref": "#/entities/Stop" },
+      "description": "Route stops with coordinates and waiting student count"
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "Scheduled and active bus trips"
+    },
+    "/location_updates/{updateId}": {
+      "schema": { "$ref": "#/entities/LocationUpdate" },
+      "description": "GPS telemetry updates from active trips"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Transport alerts, driver problem reports, and official notices"
+    },
+    "/waiting_list_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/WaitingListEntry" },
+      "description": "Student waiting list entries scoped per student, route, and stop"
+    },
+    "/chat_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ChatLog" },
+      "description": "Per-user AI transport assistant Q&A logs"
+    },
+    "/helplines/{helplineId}": {
+      "schema": { "$ref": "#/entities/Helpline" },
+      "description": "Transport office helpline contacts"
+    }
+  }
+}
